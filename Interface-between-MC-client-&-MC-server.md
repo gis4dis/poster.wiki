@@ -23,10 +23,11 @@ List of common.AbstractFeature instances including attributes
 - property_anomaly_rates (array of numbers within time_range with temporal_detail frequency)
 
 Plus extra attributes per response:
-- date_from, may differ from requested argument if timeseries is not complete
-- date_to, may differ from requested argument if timeseries is not complete
+- datetime_from, may differ from requested date_from if timeseries is not complete, includes also time
+- datetime_to, may differ from requested date_to if timeseries is not complete, includes also time
 - temporal_detail (number of seconds), e.g. frequency of generated values, usually hour or day
 
 Be sure that
 - property_values.length === property_anomaly_rates.length
+- (datetime_to::seconds - datetime_from::seconds) % temporal_detail === 0
 - property_values.length === (date_to::seconds - date_form::seconds) / temporal_detail + 1
