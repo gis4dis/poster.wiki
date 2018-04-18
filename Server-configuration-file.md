@@ -6,7 +6,8 @@ CONFIG = {
     # common.Property.name_id
     'air_temperature': {
       
-      # list of Observation classes that provides observations of given property
+      # list of observation classes that provides observations of given property
+      # each class must be subclass of common.AbstractObservation
       # mandatory, at least one provider must be specified
       'observation_providers': [
         {
