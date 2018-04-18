@@ -1,20 +1,23 @@
-# GetProperties
-## Request parameters
+## GetProperties
+### Request parameters
 None
-## Response
+### Response
 Format: GeoJSON
 List of common.Property instances including attributes
 - name_id (unique identifier)
 - name
 - unit
 
-# GetTimeSeries
-## Request parameters
+### Implementation notes
+- use https://github.com/djangonauts/django-rest-framework-gis
+
+## GetTimeSeries
+### Request parameters
 - **name_id** of selected property
 - **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27'
    - phenomenon_date_from <= phenomenon_date_to
 - **bbox** to limit loaded features in EPSG:3857
-## Response
+### Response
 Format: Extended GeoJSON
 List of common.AbstractFeature instances that intersects with bbox including attributes
 - id_by_provider (unique identifier)
@@ -33,7 +36,11 @@ Plus extra attributes per response:
 - value_frequency (number of seconds), e.g. frequency of generated values, usually hour or day
    - null if no features are found within bbox
 
-## Assurance
+### Assurance
 - property_values.length === property_anomaly_rates.length
 - (datetime_to::seconds - datetime_from::seconds) % value_frequency === 0
 - property_values.length === (date_to::seconds - date_form::seconds) / value_frequency + 1
+
+### Implementation notes
+- use https://github.com/djangonauts/django-rest-framework-gis
+- use custom properties for property_values and property_anomaly_rates, https://github.com/djangonauts/django-rest-framework-gis#custom-geojson-properties-source
