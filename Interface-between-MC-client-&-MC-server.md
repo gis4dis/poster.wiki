@@ -11,7 +11,7 @@ List of common.Property instances including attributes
 # GetTimeSeries
 ## Request parameters
 - **name_id** of selected property
-- **date_from**, **date_to** of timeseries to load, e.g. '2017-01-27'
+- **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27'
 - **bbox** to limit loaded features
 ## Response
 Format: Extended GeoJSON
@@ -19,14 +19,15 @@ List of common.AbstractFeature instances that intersects with bbox including att
 - id_by_provider (unique identifier)
 - name
 - geometry
-- property_values (array of numbers within time_range with temporal_detail frequency)
-- property_anomaly_rates (array of numbers within time_range with temporal_detail frequency)
+- property_values (array of numbers within time range with constant frequency)
+- property_anomaly_rates (array of numbers within time range with constant frequency)
 
 Plus extra attributes per response:
-- datetime_from, datetime_to
-   - may differ from requested date_from/date_to if timeseries is not complete, includes also time
+- phenomenon_time_from, phenomenon_time_to
+   - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
+   - includes also time
    - null if no features are found within bbox
-- temporal_detail (number of seconds), e.g. frequency of generated values, usually hour or day
+- value_frequency (number of seconds), e.g. frequency of generated values, usually hour or day
    - null if no features are found within bbox
 
 ## Assurance
