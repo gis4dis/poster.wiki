@@ -15,6 +15,13 @@ Dictionary containing
    - missing result is represented by None in the list
 
 ### Assurance
-- result.property_values.length == result.property_anomaly_rates.length
-- (result.phenomenon_time_range.upper.timestamp() - result.phenomenon_time_range.lower.timestamp()) % result.value_frequency == 0
-- result.property_values.length == (result.phenomenon_time_range.upper.timestamp() - result.phenomenon_time_range.lower.timestamp()) / result.value_frequency + 1
+- property_values.length == property_anomaly_rates.length
+- (phenomenon_time_range.upper.timestamp() - phenomenon_time_range.lower.timestamp()) % value_frequency == 0
+- property_values.length == (phenomenon_time_range.upper.timestamp() - phenomenon_time_range.lower.timestamp()) / value_frequency + 1
+
+### Implementation notes
+- Use [luminol](https://github.com/linkedin/luminol), see [sample usage](https://github.com/gis4dis/poster/tree/anomaly_detection).
+- `value_frequency` will be read from [configuration](https://github.com/gis4dis/poster/wiki/Server-configuration), as well as `process`
+- both `value_frequency` and `process` together with input parameters will be used for filtering to get appropriate observations
+   - filtering by value_feaquency can look like `phenomenon_time_range.lower.timestamp() % value_frequency == 0`
+- do not forget to add None value for every missing value/anomaly rate into result arrays
