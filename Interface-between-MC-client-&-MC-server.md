@@ -44,3 +44,4 @@ Plus extra attributes per response:
 ### Implementation notes
 - use https://github.com/djangonauts/django-rest-framework-gis
 - use custom properties for property_values and property_anomaly_rates, https://github.com/djangonauts/django-rest-framework-gis#custom-geojson-properties-source
+- call [get_timeseries](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD#get_timeseries)
