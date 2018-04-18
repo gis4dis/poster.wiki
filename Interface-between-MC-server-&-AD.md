@@ -23,5 +23,5 @@ Dictionary containing
 - Use [luminol](https://github.com/linkedin/luminol), see [sample usage](https://github.com/gis4dis/poster/tree/anomaly_detection).
 - `value_frequency` will be read from [configuration](https://github.com/gis4dis/poster/wiki/Server-configuration), as well as `process`
 - both `value_frequency` and `process` together with input parameters will be used for filtering to get appropriate observations
-   - filtering by value_feaquency can look like `phenomenon_time_range.lower.timestamp() % value_frequency == 0`
+   - filtering by value_frequency can look like `phenomenon_time_range.lower.timestamp() % value_frequency == 0`
 - do not forget to add None value for every missing value/anomaly rate into result arrays
