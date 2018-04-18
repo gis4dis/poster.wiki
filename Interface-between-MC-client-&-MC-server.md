@@ -1,0 +1,28 @@
+# GetProperties v1
+## Request parameters
+None
+## Response
+Format: GeoJSON
+List of common.Property instances including attributes
+- name_id (unique identifier)
+- name
+- unit
+
+# GetTimeSeries v1
+## Request parameters
+- **name_id** of selected property
+- **date_from**, **date_to** of timeseries to load, e.g. '2017-01-27'
+- **bbox** to limit loaded features
+## Response
+Format: Extended GeoJSON
+List of common.AbstractFeature instances including attributes
+- id_by_provider (unique identifier)
+- name
+- geometry
+- property_values (array of numbers within time_range with temporal_detail frequency)
+- property_anomaly_rates (array of numbers within time_range with temporal_detail frequency)
+
+Plus extra attributes per response:
+- date_from, may differ from requested argument if timeseries is not complete
+- date_to, may differ from requested argument if timeseries is not complete
+- temporal_detail (number of seconds), e.g. frequency of generated values, usually hour or day
