@@ -20,7 +20,9 @@ List of common.AbstractFeature instances that intersects with bbox including att
 - name
 - geometry
 - property_values (array of numbers within time range with constant frequency)
+   - some values might be null, meaning the value is unknown
 - property_anomaly_rates (array of numbers within time range with constant frequency)
+   - some rates might be null, meaning the rate is unknown
 
 Plus extra attributes per response:
 - phenomenon_time_from, phenomenon_time_to
