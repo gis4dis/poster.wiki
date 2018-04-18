@@ -29,7 +29,7 @@ Plus extra attributes per response:
 - temporal_detail (number of seconds), e.g. frequency of generated values, usually hour or day
    - null if no features are found within bbox
 
-## Test
+## Assurance
 - property_values.length === property_anomaly_rates.length
 - (datetime_to::seconds - datetime_from::seconds) % temporal_detail === 0
 - property_values.length === (date_to::seconds - date_form::seconds) / temporal_detail + 1
