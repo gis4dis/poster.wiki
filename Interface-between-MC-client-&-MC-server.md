@@ -26,3 +26,7 @@ Plus extra attributes per response:
 - date_from, may differ from requested argument if timeseries is not complete
 - date_to, may differ from requested argument if timeseries is not complete
 - temporal_detail (number of seconds), e.g. frequency of generated values, usually hour or day
+
+Be sure that
+- property_values.length === property_anomaly_rates.length
+- property_values.length === (date_to::seconds - date_form::seconds) / temporal_detail + 1
