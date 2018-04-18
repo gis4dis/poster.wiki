@@ -12,7 +12,8 @@ List of common.Property instances including attributes
 ## Request parameters
 - **name_id** of selected property
 - **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27'
-- **bbox** to limit loaded features
+   - phenomenon_date_from <= phenomenon_date_to
+- **bbox** to limit loaded features in EPSG:3857
 ## Response
 Format: Extended GeoJSON
 List of common.AbstractFeature instances that intersects with bbox including attributes
