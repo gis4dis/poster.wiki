@@ -38,10 +38,10 @@ Plus extra attributes per response:
 
 ### Assurance
 - property_values.length === property_anomaly_rates.length
-- (datetime_to::seconds - datetime_from::seconds) % value_frequency === 0
-- property_values.length === (date_to::seconds - date_form::seconds) / value_frequency + 1
+- (phenomenon_time_to::seconds - phenomenon_time_from::seconds) % value_frequency === 0
+- property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency + 1
 
 ### Implementation notes
 - use https://github.com/djangonauts/django-rest-framework-gis
 - use custom properties for property_values and property_anomaly_rates, https://github.com/djangonauts/django-rest-framework-gis#custom-geojson-properties-source
-- call [get_timeseries](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD#get_timeseries)
+- call [get_timeseries](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD#get_timeseries) internally
