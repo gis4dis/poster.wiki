@@ -8,7 +8,7 @@ CONFIG = {
       
       # list of Observation classes that provides observations of given property
       # mandatory, at least one provider must be specified
-      observation_providers: [
+      'observation_providers': [
         {
           # mandatory, path to Django model
           'model': 'apps.processing.ala.Observation',
@@ -21,6 +21,7 @@ CONFIG = {
       # mandatory, name_id of common.Process
       'process': 'measure',
     },
+
     # ...
   }
 }
