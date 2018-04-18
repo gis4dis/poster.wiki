@@ -6,12 +6,12 @@ CONFIG = {
     # common.Property.name_id
     'air_temperature': {
       
-      # list of observation classes that provides observations of given property
-      # each class must be subclass of common.AbstractObservation
+      # list of observation providers of given property
       # mandatory, at least one provider must be specified
       'observation_providers': [
         {
           # mandatory, path to Django model
+          # model must be subclass of common.AbstractObservation
           'model': 'apps.processing.ala.Observation',
         }
       ],
