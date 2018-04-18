@@ -34,5 +34,5 @@ Plus extra attributes per response:
 
 ## Assurance
 - property_values.length === property_anomaly_rates.length
-- (datetime_to::seconds - datetime_from::seconds) % temporal_detail === 0
-- property_values.length === (date_to::seconds - date_form::seconds) / temporal_detail + 1
+- (datetime_to::seconds - datetime_from::seconds) % value_frequency === 0
+- property_values.length === (date_to::seconds - date_form::seconds) / value_frequency + 1
