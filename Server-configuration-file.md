@@ -1,5 +1,5 @@
 ```python
-config = {
+CONFIG = {
   # mandatory, dictionary, at least one property must be specified
   'properties': {
 
