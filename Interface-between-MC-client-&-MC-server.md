@@ -1,4 +1,4 @@
-# GetProperties v1
+# GetProperties
 ## Request parameters
 None
 ## Response
@@ -8,7 +8,7 @@ List of common.Property instances including attributes
 - name
 - unit
 
-# GetTimeSeries v1
+# GetTimeSeries
 ## Request parameters
 - **name_id** of selected property
 - **date_from**, **date_to** of timeseries to load, e.g. '2017-01-27'
