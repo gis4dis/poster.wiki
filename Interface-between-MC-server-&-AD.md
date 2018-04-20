@@ -6,7 +6,7 @@
 - **phenomenon_time_range**, instance of psycopg2.extras.DateTimeTZRange, for temporal extent of timeseries
 ### Result
 Dictionary containing
-- **phenomenon_time_range**, instance of psycopg2.extras.DateTimeTZRange, defined by time of first and last observation found within requested phenomenon_time_range
+- **phenomenon_time_range**, instance of [psycopg2.extras.DateTimeTZRange](http://initd.org/psycopg/docs/extras.html#psycopg2.extras.DateTimeTZRange), defined by time of first and last observation found within requested phenomenon_time_range
    - empty if no observations were found
 - **value_frequency**, number, taken from [configuration](https://github.com/gis4dis/poster/wiki/Server-configuration)
 - **property_values**, list of numbers within time range with constant frequency
