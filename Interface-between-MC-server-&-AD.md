@@ -1,7 +1,7 @@
 ## get_timeseries
 ### Parameters
 - **property**, instance of common.Property whose time series will be returned
-- **observation_provider_model**, class, one of [observation provider models](https://github.com/gis4dis/poster/wiki/Server-configuration-file), whose instances are observations of given property
+- **observation_provider_model**, class, one of [observation provider models](https://github.com/gis4dis/poster/wiki/Server-configuration), whose instances are observations of given property
 - **feature_of_interest**, instance of one of common.AbstractFeature, whose time series will be returned
 - **phenomenon_time_range**, instance of psycopg2.extras.DateTimeTZRange, for temporal extent of timeseries
 ### Result
