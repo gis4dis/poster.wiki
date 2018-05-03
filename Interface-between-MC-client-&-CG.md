@@ -29,6 +29,6 @@ JSON object containing
 ### Implementation notes
 - should be implemented as ES6 module for both browser and Node.js
 - ES6 syntax can be used
-- for running in the browser, one of following options can be used:
+- for running ES 6 modules in the browser (e.g. for develpoment and testing), one of following options can be used:
    - [script type="module"](https://www.contentful.com/blog/2017/04/04/es6-modules-support-lands-in-browsers-is-it-time-to-rethink-bundling/), [supported in Chrome](https://caniuse.com/#feat=es6-module)
    - [Next.JS stack](https://nextjs.org/learn/) for transpilation and packaging, as we are already using it for [mc-client](https://github.com/gis4dis/mc-client)
