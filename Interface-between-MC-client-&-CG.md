@@ -5,7 +5,7 @@
 - **features**, represented as Array of GeoJSON Features, each of them includes attributes
   - id_by_provider (unique identifier)
   - name
-  - geometry (Point only in this version)
+  - geometry (Point only)
   - property_values (array of numbers within time range with constant frequency)
      - some values might be null, meaning the value is unknown
   - property_anomaly_rates (array of numbers within time range with constant frequency)
