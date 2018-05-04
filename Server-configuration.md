@@ -29,7 +29,7 @@ PROPERTIES = {
     'value_frequency': 3600,
 
     # mandatory, name_id of common.Process
-    'process': 'measure',
+    'process': 'avg_hour',
   },
 
   # ...
