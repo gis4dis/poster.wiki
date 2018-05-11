@@ -2,14 +2,14 @@
 ### Request parameters
 None
 ### Response
-Format: GeoJSON
+Format: JSON
 List of common.Property instances including attributes
 - name_id (unique identifier)
 - name
 - unit
 
 ### Implementation notes
-- use https://github.com/djangonauts/django-rest-framework-gis
+- use http://www.django-rest-framework.org/
 
 ## GetTimeSeries
 ### Request parameters
