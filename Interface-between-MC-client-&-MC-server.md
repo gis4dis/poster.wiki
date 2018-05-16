@@ -1,4 +1,7 @@
 ## GetProperties
+### Endpoint
+`/api/v1/properties`
+
 ### Request parameters
 None
 ### Response
@@ -12,6 +15,9 @@ List of common.Property instances including attributes
 - use http://www.django-rest-framework.org/
 
 ## GetTimeSeries
+### Endpoint
+`/api/v1/timeseries`
+
 ### Request parameters
 - **name_id** of selected property
 - **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27'
