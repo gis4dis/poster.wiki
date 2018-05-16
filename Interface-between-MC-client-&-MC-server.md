@@ -13,6 +13,7 @@ List of common.Property instances including attributes
 
 ### Implementation notes
 - use http://www.django-rest-framework.org/
+- return only properties from [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration)
 
 ## GetTimeSeries
 ### Endpoint
@@ -48,6 +49,8 @@ Plus extra attributes per response:
 - property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency + 1
 
 ### Implementation notes
+- use [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration) of requested property to process the request
+- list of returned features consists of all unique feature_of_interest of every observation_provider (see server configuration)
+- timeseries and related information will be obtained by calling [get_timeseries](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD#get_timeseries) method
 - use https://github.com/djangonauts/django-rest-framework-gis
 - use custom properties for property_values and property_anomaly_rates, https://github.com/djangonauts/django-rest-framework-gis#custom-geojson-properties-source
-- call [get_timeseries](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD#get_timeseries) internally
