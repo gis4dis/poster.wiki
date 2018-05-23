@@ -23,7 +23,9 @@ List of common.Property instances including attributes
 - **name_id** of selected property
 - **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27'
    - phenomenon_date_from <= phenomenon_date_to
-- **bbox** (optional) to limit loaded features in EPSG:3857
+- **bbox** (optional) to filter loaded features by intersection
+   - in EPSG:3857 or EPSG:4326 (will be decided later)
+   - if not set, spatial filtering is ommitted
 ### Response
 Format: Extended GeoJSON
 List of common.AbstractFeature instances that intersects with bbox including attributes
@@ -39,14 +41,16 @@ Plus extra attributes per response:
 - phenomenon_time_from, phenomenon_time_to
    - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
    - includes also time
-   - null if no features are found within bbox
+   - null if no features are found within bbox, or if property_values of every feature is empty array
 - value_frequency (number of seconds), e.g. frequency of generated values, usually hour or day
-   - null if no features are found within bbox
+   - null if no features are found within bbox, or if property_values of every feature is empty array
 
 ### Assurance
 - property_values.length === property_anomaly_rates.length
+- phenomenon_time_to::seconds % value_frequency === 0
 - (phenomenon_time_to::seconds - phenomenon_time_from::seconds) % value_frequency === 0
 - property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency + 1
+- property_values.length is the same for every features
 
 ### Implementation notes
 - use [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration) of requested property to process the request
