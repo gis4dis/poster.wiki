@@ -16,6 +16,7 @@ Dictionary containing
 
 ### Assurance
 - property_values.length == property_anomaly_rates.length
+- phenomenon_time_range.lower.timestamp() % value_frequency == 0
 - (phenomenon_time_range.upper.timestamp() - phenomenon_time_range.lower.timestamp()) % value_frequency == 0
 - property_values.length == (phenomenon_time_range.upper.timestamp() - phenomenon_time_range.lower.timestamp()) / value_frequency + 1
 
