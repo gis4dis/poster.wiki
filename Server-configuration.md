@@ -19,7 +19,7 @@ PROPERTIES = {
 
       # path to Django model
       # the model must be subclass of common.AbstractObservation
-      'apps.processing.ala.Observation': {
+      'apps.processing.ala.models.Observation': {
 
         # currently empty, will be used later for optional filter
       },
