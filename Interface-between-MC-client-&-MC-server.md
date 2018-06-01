@@ -27,30 +27,36 @@ List of common.Property instances including attributes
    - in EPSG:3857 or EPSG:4326 (will be decided later)
    - if not set, spatial filtering is ommitted
 ### Response
-Format: Extended GeoJSON
-List of common.AbstractFeature instances that intersects with bbox including attributes
-- id_by_provider (unique identifier)
-- name
-- geometry
-- property_values (array of numbers within time range with constant frequency)
-   - some values might be null, meaning the value is unknown
-- property_anomaly_rates (array of numbers within time range with constant frequency)
-   - some rates might be null, meaning the rate is unknown
-
-Plus extra attributes per response:
+Format: JSON
+Object with attributes:
 - phenomenon_time_from, phenomenon_time_to
+   - union of phenomenon time ranges of all features from feature_collection
    - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
    - includes also time
    - null if no features are found within bbox, or if property_values of every feature is empty array
 - value_frequency (number of seconds), e.g. frequency of generated values, usually hour or day
    - null if no features are found within bbox, or if property_values of every feature is empty array
+- feature_collection
+   - GeoJSON FeatureCollection of common.AbstractFeature instances that intersects with bbox including attributes
+
+Each common.AbstractFeature has following attributes:
+- id_by_provider (unique identifier)
+- name
+- geometry
+- phenomenon_time_from, phenomenon_time_to
+   - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
+   - includes also time
+   - null if property_values of the feature is empty array
+- property_values (array of numbers within time range with constant frequency)
+   - some values might be null, meaning the value is unknown
+- property_anomaly_rates (array of numbers within time range with constant frequency)
+   - some rates might be null, meaning the rate is unknown
 
 ### Assurance
 - property_values.length === property_anomaly_rates.length
 - phenomenon_time_to::seconds % value_frequency === 0
 - (phenomenon_time_to::seconds - phenomenon_time_from::seconds) === value_frequency
 - property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency + 1
-- property_values.length is the same for every features
 
 ### Implementation notes
 - use [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration) of requested property to process the request
