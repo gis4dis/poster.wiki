@@ -48,7 +48,7 @@ Plus extra attributes per response:
 ### Assurance
 - property_values.length === property_anomaly_rates.length
 - phenomenon_time_to::seconds % value_frequency === 0
-- (phenomenon_time_to::seconds - phenomenon_time_from::seconds) % value_frequency === 0
+- (phenomenon_time_to::seconds - phenomenon_time_from::seconds) === value_frequency
 - property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency + 1
 - property_values.length is the same for every features
 
