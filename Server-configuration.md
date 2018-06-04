@@ -21,15 +21,13 @@ PROPERTIES = {
       # the model must be subclass of common.AbstractObservation
       'apps.processing.ala.models.Observation': {
 
-        # currently empty, will be used later for optional filter
+        # mandatory, name_id of common.Process
+        'process': 'avg_hour',
       },
     },
 
     # mandatory, number of seconds
     'value_frequency': 3600,
-
-    # mandatory, name_id of common.Process
-    'process': 'avg_hour',
   },
 
   # ...
