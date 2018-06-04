@@ -21,8 +21,9 @@ List of common.Property instances including attributes
 
 ### Request parameters
 - **name_id** of selected property
-- **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27'
+- **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27', '2017-01-28'
    - phenomenon_date_from <= phenomenon_date_to
+   - represents [tstzrange](https://www.postgresql.org/docs/9.3/static/rangetypes.html) filter **[** phenomenon_date_from 00:00:00+01:00, (phenomenon_date_to+1) 00:00:00+01:00 **)**
 - **bbox** (optional) to filter loaded features by intersection
    - in EPSG:3857 or EPSG:4326 (will be decided later)
    - if not set, spatial filtering is ommitted
@@ -56,7 +57,7 @@ Each common.AbstractFeature has following attributes:
 - property_values.length === property_anomaly_rates.length
 - phenomenon_time_to::seconds % value_frequency === 0
 - (phenomenon_time_to::seconds - phenomenon_time_from::seconds) === value_frequency
-- property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency + 1
+- property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency
 
 ### Implementation notes
 - use [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration) of requested property to process the request
