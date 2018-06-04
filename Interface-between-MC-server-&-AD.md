@@ -18,10 +18,18 @@ Dictionary containing
    - empty list if no observations were found
 
 ### Assurance
-- property_values.length == property_anomaly_rates.length
-- phenomenon_time_range.lower.timestamp() % value_frequency == 0
-- (phenomenon_time_range.upper.timestamp() - phenomenon_time_range.lower.timestamp()) == value_frequency
-- property_values.length == (phenomenon_time_range.upper.timestamp() - phenomenon_time_range.lower.timestamp()) / value_frequency + 1
+- IN.phenomenon_time_range.bounds == '[)'
+- IN.phenomenon_time_range.lower.timestamp() % value_frequency == 0
+- (IN.phenomenon_time_range.upper.timestamp() - IN.phenomenon_time_range.lower.timestamp()) % value_frequency == 0
+- IN.phenomenon_time_range contains OUT.phenomenon_time_range
+- OUT.phenomenon_time_range contains all observation.phenomenon_time_range
+- observation.phenomenon_time_range.lower.timestamp() % value_frequency == 0
+- (observation.phenomenon_time_range.upper.timestamp() - observation.phenomenon_time_range.lower.timestamp()) == value_frequency
+- OUT.phenomenon_time_range.bounds == '[)'
+- OUT.phenomenon_time_range.lower.timestamp() % value_frequency == 0
+- (OUT.phenomenon_time_range.upper.timestamp() - OUT.phenomenon_time_range.lower.timestamp()) % value_frequency == 0
+- OUT.property_values.length == (OUT.phenomenon_time_range.upper.timestamp() - OUT.phenomenon_time_range.lower.timestamp()) / value_frequency
+- OUT.property_values.length == OUT.property_anomaly_rates.length
 
 ### Implementation notes
 - Use [luminol](https://github.com/linkedin/luminol), see [sample usage](https://github.com/gis4dis/poster/tree/anomaly_detection).
