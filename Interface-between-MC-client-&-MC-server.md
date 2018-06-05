@@ -31,7 +31,8 @@ List of common.Property instances including attributes
 Format: JSON
 Object with attributes:
 - phenomenon_time_from, phenomenon_time_to
-   - union of phenomenon time ranges of all features from feature_collection
+   - phenomenon_time_from: beginning of the first observation within feature_collection
+   - phenomenon_time_to: end of the last observation within feature_collection
    - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
    - includes also time
    - null if no features are found within bbox, or if property_values of every feature is empty array
@@ -44,20 +45,21 @@ Each common.AbstractFeature has following attributes:
 - id_by_provider (unique identifier)
 - name
 - geometry
-- phenomenon_time_from, phenomenon_time_to
-   - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
-   - includes also time
-   - null if property_values of the feature is empty array
 - property_values (array of numbers within time range with constant frequency)
    - some values might be null, meaning the value is unknown
+   - nulls in the beginning and in the end of the array are not encoded, so the array can be shorter then expected; see value_index_shift
 - property_anomaly_rates (array of numbers within time range with constant frequency)
    - some rates might be null, meaning the rate is unknown
+   - has always the same length as property_values
+- value_index_shift (integer)
+   - value_index_shift is the shift between property_values array of this feature and imaginary array defined by duration of phenomenon time range divided by value frequency
 
 ### Assurance
-- property_values.length === property_anomaly_rates.length
-- phenomenon_time_to::seconds % value_frequency === 0
-- (phenomenon_time_to::seconds - phenomenon_time_from::seconds) === value_frequency
-- property_values.length === (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency
+- for feature of OUT.feature_collection
+   - feature.property_values.length === feature.property_anomaly_rates.length
+   - feature.property_values.length + feature.value_index_shift <= (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency
+- OUT.phenomenon_time_from::seconds % OUT.value_frequency === 0
+- (OUT.phenomenon_time_to::seconds - OUT.phenomenon_time_from::seconds) % OUT.value_frequency === 0
 
 ### Implementation notes
 - use [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration) of requested property to process the request
