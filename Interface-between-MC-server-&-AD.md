@@ -8,7 +8,9 @@
 Dictionary containing
 - **phenomenon_time_range**, instance of [psycopg2.extras.DateTimeTZRange](http://initd.org/psycopg/docs/extras.html#psycopg2.extras.DateTimeTZRange), defined by time of first and last observation found within requested phenomenon_time_range
    - empty if no observations were found
-- **value_frequency**, number, taken from [configuration](https://github.com/gis4dis/poster/wiki/Server-configuration)
+   - otherwise it's **[** beginning of the first observation, beginning of the last observation + value frequency **)**
+- **value_frequency**, number, taken from [configuration](https://github.com/gis4dis/poster/wiki/Server-
+configuration)
    - None if no observations were found
 - **property_values**, list of numbers within time range with constant frequency
    - missing result is represented by None in the list
