@@ -3,7 +3,7 @@
 One object containing attributes:
 - **property** that is selected by user, represented as JSON object, see [example](https://github.com/gis4dis/mc-client/blob/e7e4654dbd4f4b3fb468d4b4a21cadcb1fbbc0cf/static/data/properties.json)
   - name_id is unique identifier that can be used e.g. for color configuration
-- **features**, represented as Array of GeoJSON Features, each of them includes attributes
+- **features**, represented as GeoJSON FeatureCollection, each of GeoJSON Feature includes attributes
   - id_by_provider (unique identifier)
   - name
   - geometry (Point only)
