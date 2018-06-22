@@ -44,7 +44,7 @@ Object with attributes:
 Each common.AbstractFeature has following attributes:
 - id_by_provider (unique identifier)
 - name
-- geometry
+- geometry (in EPSG:3857)
 - property_values (array of numbers within time range with constant frequency)
    - some values might be null, meaning the value is unknown
    - nulls in the beginning and in the end of the array are not encoded, so the array can be shorter then expected; see value_index_shift
