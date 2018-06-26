@@ -32,7 +32,7 @@ Format: JSON
 Object with attributes:
 - phenomenon_time_from, phenomenon_time_to
    - phenomenon_time_from: beginning of the first observation within feature_collection
-   - phenomenon_time_to: end of the last observation within feature_collection
+   - phenomenon_time_to: beginning of the last observation within feature_collection plus value frequency
    - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
    - includes also time
    - null if no features are found within bbox, or if property_values of every feature is empty array
