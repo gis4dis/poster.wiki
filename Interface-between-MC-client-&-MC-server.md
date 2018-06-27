@@ -25,7 +25,7 @@ List of common.Property instances including attributes
    - phenomenon_date_from <= phenomenon_date_to
    - represents [tstzrange](https://www.postgresql.org/docs/9.3/static/rangetypes.html) filter **[** phenomenon_date_from 00:00:00+01:00, (phenomenon_date_to+1) 00:00:00+01:00 **)**
 - **bbox** (optional) to filter loaded features by intersection
-   - in EPSG:3857 or EPSG:4326 (will be decided later)
+   - in EPSG:3857
    - if not set, spatial filtering is ommitted
 ### Response
 Format: JSON
