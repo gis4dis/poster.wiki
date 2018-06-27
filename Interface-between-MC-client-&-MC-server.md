@@ -27,6 +27,7 @@ List of common.Property instances including attributes
 - **bbox** (optional) to filter loaded features by intersection
    - in EPSG:3857
    - if not set, spatial filtering is ommitted
+   - example parameter - bbox=1826997.8501,6306589.8927,1846565.7293,6521189.36
 ### Response
 Format: JSON
 Object with attributes:
