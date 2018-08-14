@@ -1,3 +1,6 @@
+## What's new
+- `value_frequency` and `process` are passed as input parameters, so `ad` module is independent on server configuration
+
 ## get_timeseries
 ### Parameters
 - **observed_property**, instance of common.Property whose time series will be returned
