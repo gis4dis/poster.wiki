@@ -1,6 +1,6 @@
 **:warning: Under construction :warning:**
 
-## GetTopics
+## Topics
 ### Endpoint
 `/api/v2/topics`
 
@@ -15,7 +15,7 @@ List of common.Topic instances including attributes
 ### Implementation notes
 - return all topics from database
 
-## GetProperties
+## Properties
 ### Endpoint
 `/api/v2/properties`
 
@@ -33,7 +33,7 @@ List of common.Property instances including attributes
 - if the topic is not in APPLICATION_MC settings, empty list will be returned
 
 
-## GetTimeSeries
+## TimeSeries
 ### Endpoint
 `/api/v2/timeseries`
 
