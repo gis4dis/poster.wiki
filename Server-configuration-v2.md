@@ -1,5 +1,10 @@
 **:warning: Under construction :warning:**
+## What's new
+- **topic** concept was added, wrapping previous configuration
+- the whole configuration may contain more topics
+- value_frequency was moved from property to the topic
 
+## Location
 MC server configuration is currently in [mc/settings.py](https://github.com/gis4dis/poster/blob/master/apps/mc/settings.py). It should be imported through django's [settings.py](https://github.com/gis4dis/poster/blob/master/poster/settings.py) as `APPLICATION_MC` variable:
 ```python
 from django.conf import settings
@@ -13,6 +18,7 @@ print(settings.APPLICATION_MC.PROPERTIES)
 # mandatory, dictionary, at least one topic must be specified
 TOPICS = {
   # common.Topic.name_id, dictionary, at least one property must be specified
+  # topic represents an emergency situation, e.g. drought or floods
   'drought': {
 
     # dictionary of properties related to the topic
