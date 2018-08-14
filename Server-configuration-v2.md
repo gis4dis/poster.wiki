@@ -34,13 +34,13 @@ TOPICS = {
             'process': 'avg_hour',
           },
         },
-  
-        # mandatory, number of seconds
-        'value_frequency': 3600,
       },
   
       # ...
     }
+
+    # mandatory, number of seconds
+    'value_frequency': 3600,
   },
 
   # ...
