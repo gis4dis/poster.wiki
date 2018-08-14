@@ -68,10 +68,10 @@ Each common.TimeSeriesFeature has following attributes:
 - `geometry` (in EPSG:3857)
 - `<property name_id>`
   - JSON object with information related to the property, has following attributes
-    - `values` (array of numbers within time range with constant frequency)
+    - `values` (array of numbers covering whole or part of phenomenon time range with constant value frequency)
       - some values might be null, meaning the value is unknown
-      - nulls in the beginning and in the end of the array are not encoded, so the array can be shorter then expected; see value_index_shift
-    - `anomaly_rates` (array of numbers within time range with constant frequency)
+      - nulls in the beginning and in the end of the array are not encoded, so the array can be shorter then expected and it may differ among features; see value_index_shift
+    - `anomaly_rates` (array of numbers covering whole or part of phenomenon time range with constant value  frequency)
       - some rates might be null, meaning the rate is unknown
       - has always the same length as property_values
     - `value_index_shift` (integer)
