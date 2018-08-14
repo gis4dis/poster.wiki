@@ -5,22 +5,24 @@
 One object containing attributes:
 - **topic** that is selected by user, represented as JSON object, see [specification of Topics reponse](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#topics)
   - name_id is unique identifier that can be used e.g. for color configuration
-- **property** that is selected by user, represented as JSON object, see [specification of Properties reponse](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#properties)
+- **properties** properties related to the topic whose timeseries are contained within features, represented as JSON object, see [specification of Properties reponse](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#properties)
   - name_id is unique identifier that can be used e.g. for color configuration
+- **primary_property**
+  - name_id of one of properties that is selected by the user
 - **features**, represented as GeoJSON FeatureCollection, see [specification of TimeSeries reponse, member `feature_collection`](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#timeseries)
   - id is unique identifier
-- **value_idx**, integer, an index of value within property values (and property anomaly_rates) timeseries that should be used for generalization
-  - it represents point in time (time instant)
+- **value_idx**, integer => 0, an index of value within property values (and property anomaly_rates) timeseries that should be used for generalization
+  - represents point in time (time instant)
   - i.e. you can receive the value and its anomaly rate by
 
-    ```
+    ```js
     const prop = feature.get('<property name_id>');
     const local_value_idx = value_idx - prop.value_index_shift
     const value = prop.values[local_value_idx]
     const anomaly_rate = prop.anomaly_rates[local_value_idx]
+    // if local_value_idx < 0 or local_value_idx >= prop.values.length, consider the requested value/anomaly rate to be null
     ```
 
-     - if `local_value_idx < 0` or `local_value_idx >= prop.values.length`, consider the requested value/anomaly rate to be `null`
 - **resolution**, number, represents [projection units per pixel](http://openlayers.org/en/master/apidoc/ol.View.html) (the projection is EPSG:3857)
 ### Result
 JSON object containing
@@ -31,11 +33,16 @@ JSON object containing
    - [ol.StyleFunction](http://openlayers.org/en/master/apidoc/ol.html#.StyleFunction)
    - null (only if feaures array is empty)
 
-### Assurance
-- IN.value_idx >= 0
-- for feature of IN.features
-   - feature.get('property_values').length === feature.get('property_anomaly_rates').length
-   - feature.get('value_index_shift') >= 0
+### Input assurance
+```js
+IN.features.forEach(feature => {
+  IN.properties.forEach(prop => {
+    const feature_prop = feature.properties[prop.name_id];
+    assert(feature_prop.values.length === feature_prop.anomaly_rates.length);
+  });
+  assert(feature.value_index_shift >= 0);
+});
+```
 
 ### Implementation notes
 - should be implemented as ES6 module for both browser and Node.js
