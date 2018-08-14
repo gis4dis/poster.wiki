@@ -38,7 +38,9 @@ JSON object containing
 IN.features.forEach(feature => {
   IN.properties.forEach(prop => {
     const feature_prop = feature.properties[prop.name_id];
-    assert(feature_prop.values.length === feature_prop.anomaly_rates.length);
+    if (feature_prop) {
+      assert(feature_prop.values.length === feature_prop.anomaly_rates.length);
+    }
   });
   assert(feature.value_index_shift >= 0);
 });
