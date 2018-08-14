@@ -1,7 +1,6 @@
 ## What's new
 - new `topics` endpoint
-- new `topic` parameter in `properties` endpoint
-- new `topic` parameter in `timeseries` endpoint
+- new `topic` parameter in `properties` and `timeseries` endpoints
 - `name_id` parameter in `timeseries` endpoint replaced by `properties` parameter
 
 **:warning: Under construction :warning:**
