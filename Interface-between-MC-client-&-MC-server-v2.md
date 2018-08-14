@@ -1,3 +1,9 @@
+## What's new
+- new `topics` endpoint
+- new `topic` parameter in `properties` endpoint
+- new `topic` parameter in `timeseries` endpoint
+- `name_id` parameter in `timeseries` endpoint replaced by `properties` parameter
+
 **:warning: Under construction :warning:**
 
 ## Topics
@@ -40,6 +46,7 @@ List of common.Property instances including attributes
 ### Request parameters
 - **topic**, name_id of topic whose properties we are interested in
 - **properties**, (optional), comma-separated string of `name_id`s of selected properties
+   - if not set, all properties of the topic will be considered
 - **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27', '2017-01-28'
    - phenomenon_date_from <= phenomenon_date_to
    - represents [tstzrange](https://www.postgresql.org/docs/9.3/static/rangetypes.html) filter **[** phenomenon_date_from 00:00:00+01:00, (phenomenon_date_to+1) 00:00:00+01:00 **)**
