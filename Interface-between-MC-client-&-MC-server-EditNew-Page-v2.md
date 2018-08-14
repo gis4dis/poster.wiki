@@ -1,0 +1,90 @@
+**:warning: Under construction :warning:**
+
+## GetTopics
+### Endpoint
+`/api/v2/topics`
+
+### Request parameters
+None
+### Response
+Format: JSON
+List of common.Topic instances including attributes
+- `name_id` (unique identifier)
+- `name`
+
+### Implementation notes
+- return all topics from database
+
+## GetProperties
+### Endpoint
+`/api/v2/properties`
+
+### Request parameters
+- **topic**, name_id of topic whose properties we are interested in
+### Response
+Format: JSON
+List of common.Property instances including attributes
+- `name_id` (unique identifier)
+- `name`
+- `unit`
+
+### Implementation notes
+- return only properties listed in APPLICATION_MC settings for given topic
+- if the topic is not in APPLICATION_MC settings, empty list will be returned
+
+
+## GetTimeSeries
+### Endpoint
+`/api/v2/timeseries`
+
+### Request parameters
+- **topic**, name_id of topic whose properties we are interested in
+- **properties**, (optional), comma-separated string of `name_id`s of selected properties
+- **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27', '2017-01-28'
+   - phenomenon_date_from <= phenomenon_date_to
+   - represents [tstzrange](https://www.postgresql.org/docs/9.3/static/rangetypes.html) filter **[** phenomenon_date_from 00:00:00+01:00, (phenomenon_date_to+1) 00:00:00+01:00 **)**
+- **bbox** (optional) to filter loaded features by intersection
+   - in EPSG:3857
+   - if not set, spatial filtering is ommitted
+   - example: `bbox=1826997.8501,6306589.8927,1846565.7293,6521189.36`
+### Response
+Format: JSON
+Object with attributes:
+- `phenomenon_time_from`, `phenomenon_time_to`
+   - phenomenon_time_from: beginning of the first observation within feature_collection
+   - phenomenon_time_to: beginning of the last observation within feature_collection plus value frequency
+   - may differ from requested phenomenon_date_from/phenomenon_date_to if timeseries is not complete
+   - includes also time
+   - null if no features are found within bbox, or if values of every property of every feature is empty array
+- `value_frequency` (number of seconds), e.g. frequency of generated values, usually hour or day
+   - null if no features are found within bbox, or if values of every property of every feature is empty array
+- `feature_collection`
+   - GeoJSON FeatureCollection of common.AbstractFeature instances that intersects with bbox including attributes
+
+Each common.AbstractFeature has following attributes:
+- `id_by_provider` (unique identifier)
+- `name`
+- `geometry` (in EPSG:3857)
+- `<property name_id>`
+  - JSON object with information related to the property, has following attributes
+    - `values` (array of numbers within time range with constant frequency)
+      - some values might be null, meaning the value is unknown
+      - nulls in the beginning and in the end of the array are not encoded, so the array can be shorter then expected; see value_index_shift
+    - `anomaly_rates` (array of numbers within time range with constant frequency)
+      - some rates might be null, meaning the rate is unknown
+      - has always the same length as property_values
+    - `value_index_shift` (integer)
+      - shift between property_values array of this feature and imaginary array defined by duration of phenomenon time range divided by value frequency
+  - only properties that have at least one value for given feature and phenomenon time range are presented in this object
+
+### Assurance
+- for feature of OUT.feature_collection and for any `<property name_id>`
+   - feature.&lt;property name_id&gt;.values.length === feature.&lt;property name_id&gt;.anomaly_rates.length
+   - feature.&lt;property name_id&gt;.length + feature.&lt;property name_id&gt;.value_index_shift <= (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency
+- OUT.phenomenon_time_from::seconds % OUT.value_frequency === 0
+- (OUT.phenomenon_time_to::seconds - OUT.phenomenon_time_from::seconds) % OUT.value_frequency === 0
+
+### Implementation notes
+- use [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration-v2) of requested property to process the request
+- list of returned features consists of all unique feature_of_interest of every observation_provider of every property (see server configuration)
+- timeseries and related information will be obtained by calling [get_timeseries](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD-v2#get_timeseries) method
