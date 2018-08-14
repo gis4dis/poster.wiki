@@ -2,6 +2,7 @@
 - new `topics` endpoint
 - new `topic` parameter in `properties` and `timeseries` endpoints
 - `name_id` parameter in `timeseries` endpoint replaced by `properties` parameter
+- features of `timeseries` response may contain values of more properties
 
 **:warning: Under construction :warning:**
 
