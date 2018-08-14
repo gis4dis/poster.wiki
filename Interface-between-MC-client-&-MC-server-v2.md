@@ -59,9 +59,10 @@ Object with attributes:
 - `value_frequency` (number of seconds), e.g. frequency of generated values, usually hour or day
    - null if no features are found within bbox, or if values of every property of every feature is empty array
 - `feature_collection`
-   - GeoJSON FeatureCollection of common.AbstractFeature instances that intersects with bbox including attributes
+   - GeoJSON FeatureCollection of common.TimeSeriesFeature instances that intersects with bbox
+   - see below for more details
 
-Each common.AbstractFeature has following attributes:
+Each common.TimeSeriesFeature has following attributes:
 - `id_by_provider` (unique identifier)
 - `name`
 - `geometry` (in EPSG:3857)
