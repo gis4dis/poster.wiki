@@ -23,14 +23,14 @@ One object containing attributes:
     // if local_value_idx < 0 or local_value_idx >= prop.values.length, consider the requested value/anomaly rate to be null
     ```
 
-- **resolution**, number, represents [projection units per pixel](http://openlayers.org/en/master/apidoc/ol.View.html) (the projection is EPSG:3857)
+- **resolution**, number, represents [projection units per pixel](http://openlayers.org/en/v4.6.5/apidoc/ol.View.html) (the projection is EPSG:3857)
 ### Result
 JSON object containing
-- **features**, Array of generalized [ol.Features](http://openlayers.org/en/master/apidoc/ol.Feature.html)
-- **style**, will be used as style of [ol.layer.Vector](http://openlayers.org/en/master/apidoc/ol.layer.Vector.html) that will contain returned features, one of
-   - [ol.style.Style](http://openlayers.org/en/master/apidoc/ol.style.Style.html)
-   - Array of [ol.style.Style](http://openlayers.org/en/master/apidoc/ol.style.Style.html)
-   - [ol.StyleFunction](http://openlayers.org/en/master/apidoc/ol.html#.StyleFunction)
+- **features**, Array of generalized [ol.Features](http://openlayers.org/en/v4.6.5/apidoc/ol.Feature.html)
+- **style**, will be used as style of [ol.layer.Vector](http://openlayers.org/en/v4.6.5/apidoc/ol.layer.Vector.html) that will contain returned features, one of
+   - [ol.style.Style](http://openlayers.org/en/v4.6.5/apidoc/ol.style.Style.html)
+   - Array of [ol.style.Style](http://openlayers.org/en/v4.6.5/apidoc/ol.style.Style.html)
+   - [ol.StyleFunction](http://openlayers.org/en/v4.6.5/apidoc/ol.html#.StyleFunction)
    - null (only if feaures array is empty)
 
 ### Input assurance
