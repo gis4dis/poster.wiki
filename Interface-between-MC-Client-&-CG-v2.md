@@ -1,9 +1,17 @@
 **:warning: Under construction :warning:**
 
+## What's new
+- added input parameters:
+  - `topic`
+  - `properties`
+  - `primary_property`
+- removed input parameter `property` (replaced more or less by `primary_property`)
+- every returned feature may contain values of more properties
+
 ## generalize
 ### Parameters
 One object containing attributes:
-- **topic** that is selected by user, represented as JSON object, see [specification of Topics reponse](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#topics)
+- **topic** that is selected by user, e.g. drought or flood, represented as JSON object, see [specification of Topics reponse](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#topics)
   - name_id is unique identifier that can be used e.g. for color configuration
 - **properties** properties related to the topic whose timeseries are contained within features, represented as JSON object, see [specification of Properties reponse](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#properties)
   - name_id is unique identifier that can be used e.g. for color configuration
