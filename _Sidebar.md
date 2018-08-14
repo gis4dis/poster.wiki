@@ -8,6 +8,8 @@
 **[Server Configuration](https://github.com/gis4dis/poster/wiki/Server-configuration)**
 
 # Version 2
+**:warning: Under construction :warning:**
+
 [MC Client <-> CartGen](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-CG-v2)
 
 [MC Client <-> MC Server](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2)
