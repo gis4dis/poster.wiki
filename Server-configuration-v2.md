@@ -15,27 +15,32 @@ TOPICS = {
   # common.Topic.name_id, dictionary, at least one property must be specified
   'drought': {
 
-    # common.Property.name_id
-    'air_temperature': {
-        
-      # dictionary of observation providers of given property
-      # mandatory, at least one provider must be specified
-      'observation_providers': {
+    # dictionary of properties related to the topic
+    # mandatory, at least one property must be specified
+    'properties': {
+
+      # common.Property.name_id
+      'air_temperature': {
   
-        # path to Django model
-        # the model must be subclass of common.AbstractObservation
-        'apps.processing.ala.models.Observation': {
+        # dictionary of observation providers of given property
+        # mandatory, at least one provider must be specified
+        'observation_providers': {
   
-          # mandatory, name_id of common.Process
-          'process': 'avg_hour',
+          # path to Django model
+          # the model must be subclass of common.AbstractObservation
+          'apps.processing.ala.models.Observation': {
+  
+            # mandatory, name_id of common.Process
+            'process': 'avg_hour',
+          },
         },
+  
+        # mandatory, number of seconds
+        'value_frequency': 3600,
       },
   
-      # mandatory, number of seconds
-      'value_frequency': 3600,
-    },
-  
-    # ...
+      # ...
+    }
   },
 
   # ...
