@@ -50,6 +50,9 @@ List of common.Property instances including attributes
 ### Response
 Format: JSON
 Object with attributes:
+- `properties`
+   - list of `name_id`s of returned properties
+   - might be subset of requested properties
 - `phenomenon_time_from`, `phenomenon_time_to`
    - phenomenon_time_from: beginning of the first observation within feature_collection
    - phenomenon_time_to: beginning of the last observation within feature_collection plus value frequency
@@ -78,12 +81,25 @@ Each common.TimeSeriesFeature has following attributes:
       - shift between property_values array of this feature and imaginary array defined by duration of phenomenon time range divided by value frequency
   - only properties that have at least one value for given feature and phenomenon time range are presented in this object
 
-### Assurance
-- for feature of OUT.feature_collection and for any `<property name_id>`
-   - feature.&lt;property name_id&gt;.values.length === feature.&lt;property name_id&gt;.anomaly_rates.length
-   - feature.&lt;property name_id&gt;.length + feature.&lt;property name_id&gt;.value_index_shift <= (phenomenon_time_to::seconds - phenomenon_time_from::seconds) / value_frequency
-- OUT.phenomenon_time_from::seconds % OUT.value_frequency === 0
-- (OUT.phenomenon_time_to::seconds - OUT.phenomenon_time_from::seconds) % OUT.value_frequency === 0
+### Output assurance
+```python
+if phenomenon_time_from is None:
+    return
+
+assert(OUT.phenomenon_time_to::seconds % OUT.value_frequency == 0)
+
+range_in_seconds = OUT.phenomenon_time_to::seconds - OUT.phenomenon_time_from::seconds
+assert(range_in_seconds % OUT.value_frequency == 0)
+
+max_count_of_values = range_in_seconds / OUT.value_frequency
+for feature in OUT.feature_collection.features:
+    for prop_name_id in OUT.properties:
+        prop = feature.properties[prop_name_id]
+        if prop is None:
+           continue
+        assert(len(prop.values) == len(prop.anomaly_rates))
+        assert((len(prop.values) + prop.value_index_shift) <= max_count_of_values)
+```
 
 ### Implementation notes
 - use [server configuration](https://github.com/gis4dis/poster/wiki/Server-configuration-v2) of requested property to process the request
