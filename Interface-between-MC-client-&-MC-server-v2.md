@@ -3,6 +3,7 @@
 - new `topic` parameter in `properties` and `timeseries` endpoints
 - `name_id` parameter in `timeseries` endpoint replaced by `properties` parameter
 - features of `timeseries` response may contain values of more properties
+- common.TimeSeriesFeature has new unique identifier `id`
 
 **:warning: Under construction :warning:**
 
@@ -73,7 +74,8 @@ Object with attributes:
    - see below for more details
 
 Each common.TimeSeriesFeature has following attributes:
-- `id_by_provider` (unique identifier)
+- `id` (unique identifier)
+- `id_by_provider`
 - `name`
 - `geometry` (in EPSG:3857)
 - `<property name_id>`
