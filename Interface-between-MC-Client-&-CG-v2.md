@@ -7,6 +7,7 @@
   - `primary_property`
 - removed input parameter `property` (replaced more or less by `primary_property`)
 - every returned feature may contain values of more properties
+- common.TimeSeriesFeature has new unique identifier `id`
 
 ## generalize
 ### Parameters
