@@ -1,8 +1,7 @@
 **:warning: Under construction :warning:**
 ## What's new
 - **time_series** concept was added to the topic
-- value_frequency was removed from the topic
-- aggregated observations
+- **value_frequency** was removed from the topic
 
 ## Location
 MC server configuration is currently in [mc/settings.py](https://github.com/gis4dis/poster/blob/master/apps/mc/settings.py). It should be imported through django's [settings.py](https://github.com/gis4dis/poster/blob/master/poster/settings.py) as `APPLICATION_MC` variable:
