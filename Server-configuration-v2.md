@@ -1,7 +1,9 @@
 **:warning: Under construction :warning:**
 ## What's new
-- **time_series** concept was added to the topic
-- **value_frequency** was removed from the topic
+- **topic** concept was added, wrapping previous configuration
+- the whole configuration may contain more topics
+- value_frequency was moved from property to the topic
+- aggregated observations
 
 ## Location
 MC server configuration is currently in [mc/settings.py](https://github.com/gis4dis/poster/blob/master/apps/mc/settings.py). It should be imported through django's [settings.py](https://github.com/gis4dis/poster/blob/master/poster/settings.py) as `APPLICATION_MC` variable:
@@ -46,14 +48,7 @@ TOPICS = {
     }
 
     # mandatory, number of seconds
-    'time_series': {
-      # datetime in ISO 8601, see https://en.wikipedia.org/wiki/ISO_8601
-      'zero': '2017-09-19T00:00:00+01:00',
-      # time interval in ISO 8601 "format with designators", see https://en.wikipedia.org/wiki/ISO_8601#Durations
-      'frequency': 'PT1H',
-      'range_from': 'PT0S',
-      'range_to': 'PT1H',
-    }
+    'value_frequency': 3600,
   },
 
   # ...
