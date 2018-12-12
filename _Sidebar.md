@@ -18,3 +18,11 @@
 
 [Server Configuration](https://github.com/gis4dis/poster/wiki/Server-configuration-v2)
 
+
+# Version 3
+**:warning: Under construction :warning:**
+
+[MC Server <-> AnomDet](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD-v2)
+
+[Server Configuration](https://github.com/gis4dis/poster/wiki/Server-configuration-v2)
+
