@@ -38,12 +38,12 @@ assert(OUT.phenomenon_time_range in IN.phenomenon_time_range contains)
 assert(OUT.property_values.length == OUT.property_anomaly_rates.length)
 
 range_duration = OUT.phenomenon_time_range.upper.timestamp() - OUT.phenomenon_time_range.lower.timestamp()
-assert(OUT.property_values.length == range_duration / value_frequency)
-```
+assert(OUT.property_values.length == range_duration / 
 
-~~### Implementation notes~~
+
+### Implementation notes
 ~~- each item of OUT.property_values represents one instance of IN.observation_provider_model (`observation`) that satisfies following conditions:~~
-```python
+
 ~~wanted_obs_duration = IN.value_frequency~~
 ~~for observation in observations:~~
 ~~    obs_range = observation.phenomenon_time_range~~
@@ -52,5 +52,3 @@ assert(OUT.property_values.length == range_duration / value_frequency)
 
 ~~    obs_duration = obs_range.upper.timestamp() - obs_range.lower.timestamp()~~
 ~~    assert(obs_duration == wanted_obs_duration)~~
-
-```
