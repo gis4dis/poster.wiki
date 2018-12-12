@@ -17,32 +17,38 @@ Dictionary containing
 - **value_frequency**, number of seconds
    - None if no observations were found
 - **property_values**, list of numbers within time range with constant frequency
-   - missing result is represented by None in the list
+   - None result is represented by None in the list
    - empty list if no observations were found
 - **property_anomaly_rates**, list of numbers within time range with constant frequency
-   - missing result is represented by None in the list
+   - None result is represented by None in the list
    - empty list if no observations were found
 
 ### Input assurance
 ```python
 assert(IN.phenomenon_time_range.bounds == '[)')
-assert(IN.phenomenon_time_range.lower.timestamp() % IN.value_frequency == 0)
-
 range_duration = IN.phenomenon_time_range.upper.timestamp() - IN.phenomenon_time_range.lower.timestamp()
-assert(range_duration % IN.value_frequency == 0)
 ```
+### Deprecated
+```python
+assert(range_duration % IN.value_frequency == 0)
+assert(IN.phenomenon_time_range.lower.timestamp() % IN.value_frequency == 0)
+```
+
+
 
 ### Output assurance
 ```python
 assert(OUT.phenomenon_time_range in IN.phenomenon_time_range contains)
 assert(OUT.property_values.length == OUT.property_anomaly_rates.length)
-
+```
+### Deprecated
+```python
 range_duration = OUT.phenomenon_time_range.upper.timestamp() - OUT.phenomenon_time_range.lower.timestamp()
 assert(OUT.property_values.length == range_duration / value_frequency)
 ```
 
 ### ~~Implementation notes~~
-~~- each item of OUT.property_values represents one instance of IN.observation_provider_model (`observation`) that satisfies following conditions:~~
+~~- each item of OUT.property_values represents one instance of IN.observation(`observation`) that satisfies following conditions:~~
 ```python
 wanted_obs_duration = IN.value_frequency
 for observation in observations:
