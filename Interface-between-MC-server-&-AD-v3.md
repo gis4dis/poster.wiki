@@ -46,7 +46,7 @@ range_duration = OUT.phenomenon_time_range.upper.timestamp() - OUT.phenomenon_ti
 assert(OUT.property_values.length == range_duration / value_frequency)
 ```
 
-### ~~Implementation notes~~
+### ~~Deprecated Implementation notes~~
 ~~- each item of OUT.property_values represents one instance of IN.observation(`observation`) that satisfies following conditions:~~
 ```python
 wanted_obs_duration = IN.value_frequency
