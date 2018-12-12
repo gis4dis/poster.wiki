@@ -26,29 +26,23 @@ Dictionary containing
 ### Input assurance
 ```python
 assert(IN.phenomenon_time_range.bounds == '[)')
-range_duration = IN.phenomenon_time_range.upper.timestamp() - IN.phenomenon_time_range.lower.timestamp()
-```
-### Deprecated
-```python
-assert(range_duration % IN.value_frequency == 0)
 assert(IN.phenomenon_time_range.lower.timestamp() % IN.value_frequency == 0)
+
+range_duration = IN.phenomenon_time_range.upper.timestamp() - IN.phenomenon_time_range.lower.timestamp()
+assert(range_duration % IN.value_frequency == 0)
 ```
-
-
 
 ### Output assurance
 ```python
 assert(OUT.phenomenon_time_range in IN.phenomenon_time_range contains)
 assert(OUT.property_values.length == OUT.property_anomaly_rates.length)
-```
-### Deprecated
-```python
+
 range_duration = OUT.phenomenon_time_range.upper.timestamp() - OUT.phenomenon_time_range.lower.timestamp()
 assert(OUT.property_values.length == range_duration / value_frequency)
 ```
 
-### ~~Implementation notes~~
-~~- each item of OUT.property_values represents one instance of IN.observation(`observation`) that satisfies following conditions:~~
+### Implementation notes
+- each item of OUT.property_values represents one instance of IN.observation_provider_model (`observation`) that satisfies following conditions:
 ```python
 wanted_obs_duration = IN.value_frequency
 for observation in observations:
@@ -58,3 +52,5 @@ for observation in observations:
 
     obs_duration = obs_range.upper.timestamp() - obs_range.lower.timestamp()
     assert(obs_duration == wanted_obs_duration)
+
+```
