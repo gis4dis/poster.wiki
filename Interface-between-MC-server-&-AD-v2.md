@@ -38,8 +38,8 @@ assert(OUT.phenomenon_time_range in IN.phenomenon_time_range contains)
 assert(OUT.property_values.length == OUT.property_anomaly_rates.length)
 
 range_duration = OUT.phenomenon_time_range.upper.timestamp() - OUT.phenomenon_time_range.lower.timestamp()
-assert(OUT.property_values.length == range_duration / 
-
+assert(OUT.property_values.length == range_duration / value_frequency)
+```
 
 ### Implementation notes
 ~~- each item of OUT.property_values represents one instance of IN.observation_provider_model (`observation`) that satisfies following conditions:~~
