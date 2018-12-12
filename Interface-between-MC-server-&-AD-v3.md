@@ -6,21 +6,20 @@
 ## get_timeseries
 ### Parameters
 - **phenomenon_time_range**, instance of psycopg2.extras.DateTimeTZRange, for temporal extent of timeseries - 
-- **observations** -
 - **observations**, ordered list of AbstractObservation instances
-   - first and last AbstractObservation result cannot be null 
+   - first and last instance of AbstractObservation must have value result (not None)
 
 ### Result
 Dictionary containing
 - **phenomenon_time_range**, instance of [psycopg2.extras.DateTimeTZRange](http://initd.org/psycopg/docs/extras.html#psycopg2.extras.DateTimeTZRange), defined by time of first and last observation found within requested phenomenon_time_range
    - empty if no observations were found
-   - otherwise it's **[** beginning of the first observation, beginning of the last observation + value frequency **)**
-- **property_values**, list of numbers within time range with constant frequency
-   - missing result is represented by None in the list
-   - empty list if no observations were found
-- **property_anomaly_rates**, list of numbers within time range with constant frequency
-   - missing result is represented by None in the list
-   - empty list if no observations were found
+   - otherwise it's **[** beginning of the first observation, end of the last observation **)**
+- **property_values**, list of numbers within time range 
+   - None result is represented by None in the list
+   - empty list if no observations in input list
+- **property_anomaly_rates**, list of numbers within time range 
+   - None result is represented by None in the list
+   - empty list if no observations in input list
 
 
 ### Input assurance
