@@ -17,10 +17,10 @@ Dictionary containing
 - **value_frequency**, number of seconds
    - None if no observations were found
 - **property_values**, list of numbers within time range with constant frequency
-   - None result is represented by None in the list
+   - missing result is represented by None in the list
    - empty list if no observations were found
 - **property_anomaly_rates**, list of numbers within time range with constant frequency
-   - None result is represented by None in the list
+   - missing result is represented by None in the list
    - empty list if no observations were found
 
 ### Input assurance
