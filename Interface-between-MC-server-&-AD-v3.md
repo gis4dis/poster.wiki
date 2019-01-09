@@ -25,11 +25,10 @@ Dictionary containing
 ### Input assurance
 ```python
 assert(IN.phenomenon_time_range.bounds == '[)')
-range_duration = IN.phenomenon_time_range.upper.timestamp() - IN.phenomenon_time_range.lower.timestamp()
 ```
 
 ### Output assurance
 ```python
-assert(OUT.phenomenon_time_range in IN.phenomenon_time_range contains)
+assert(OUT.phenomenon_time_range in IN.phenomenon_time_range)
 assert(OUT.property_values.length == OUT.property_anomaly_rates.length)
 ```
