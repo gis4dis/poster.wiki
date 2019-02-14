@@ -3,7 +3,7 @@
 
 [MC Client <-> MC Server, v2](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2)
 
-[MC Server <-> AnomDet, v3](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD-v3)
+[MC Server <-> AnomDet, v4](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD-v4)
 
 [Server Configuration, v3](https://github.com/gis4dis/poster/wiki/Server-configuration-v3)
 
