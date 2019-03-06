@@ -5,6 +5,7 @@
   - `topic`
   - `properties`
   - `primary_property`
+  - `vgi_features`
 - removed input parameter `property` (replaced more or less by `primary_property`)
 - every returned feature may contain values of more properties
 - common.TimeSeriesFeature has new unique identifier `id`
@@ -33,6 +34,9 @@ One object containing attributes:
     ```
 
 - **resolution**, number, represents [projection units per pixel](http://openlayers.org/en/v4.6.5/apidoc/ol.View.html) (the projection is EPSG:3857)
+- **vgi_features**, represented as GeoJSON FeatureCollection, [obtained from `vgi_features` endpoint](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-MC-server-v2#vgi-observations)
+
+
 ### Result
 JSON object containing
 - **features**, Array of generalized [ol.Features](http://openlayers.org/en/v4.6.5/apidoc/ol.Feature.html)
