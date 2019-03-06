@@ -86,3 +86,4 @@ GeoJSON FeatureCollection obtained from [`/observations` endpoint of VGI backend
 - add one day to `phenomenon_date_to` when requesting VGI `/observations`  endpoint
 - add also topic filter when implemented on VGI side
 - implement some kind of short-time cache (5 minutes)
+- if VGI `/observations`  endpoint returns HTTP Error, return empty feature collection
