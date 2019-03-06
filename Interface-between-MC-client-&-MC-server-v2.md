@@ -81,5 +81,8 @@ Format: GeojJSON
 GeoJSON FeatureCollection obtained from [`/observations` endpoint of VGI backend](https://github.com/gis4dis-mobile/gis4dis-backend#observations)
 
 ### Implementation notes
+- [documentation of VGI backend](https://github.com/gis4dis-mobile/gis4dis-backend#observations)
+- on every request to `/vgi_endpoint` resend request to VGI `/observations`  endpoint
 - add one day to `phenomenon_date_to` when requesting VGI `/observations`  endpoint
+- add also topic filter when implemented on VGI side
 - implement some kind of short-time cache (5 minutes)
