@@ -5,7 +5,7 @@
 
 [MC Server <-> AnomDet, v4](https://github.com/gis4dis/poster/wiki/Interface-between-MC-server-&-AD-v4)
 
-[Server Configuration, v3](https://github.com/gis4dis/poster/wiki/Server-configuration-v3)
+[Server Configuration, v4](https://github.com/gis4dis/poster/wiki/Server-configuration-v4)
 
 # Version 1
 [MC Client <-> CartGen](https://github.com/gis4dis/poster/wiki/Interface-between-MC-client-&-CG)
