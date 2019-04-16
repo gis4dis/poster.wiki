@@ -1,6 +1,7 @@
 ## What's new
 - **removed parameters**: observations
 - **added parameters**: observation_getter, num_time_slots
+- **added results**: property_anomaly_severities
 
 ## get_timeseries
 ### Parameters
@@ -26,6 +27,10 @@ Dictionary containing
    - empty list if no observations in input list
    - both first and last items may be None
 - **property_anomaly_rates**, list of numbers within time range 
+   - None result is represented by None in the list
+   - empty list if no observations in input list
+   - both first and last items may be None
+- **property_anomaly_severities**, list of numbers within time range 
    - None result is represented by None in the list
    - empty list if no observations in input list
    - both first and last items may be None
