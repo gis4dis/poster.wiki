@@ -5,6 +5,8 @@
 - features of `timeseries` response may contain values of more properties
 - common.TimeSeriesFeature has new unique identifier `id`
 - new `vgi_observations` endpoint
+- new `time_slots` endpoint
+- new `time_slots` parameter in `timeseries`
 
 **:warning: Under construction :warning:**
 
