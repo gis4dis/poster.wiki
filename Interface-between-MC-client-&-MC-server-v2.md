@@ -40,6 +40,23 @@ List of common.Property instances including attributes
 - return only properties listed in APPLICATION_MC settings for given topic
 - if the topic is not in APPLICATION_MC settings, empty list will be returned
 
+
+
+
+
+## TimeSlots
+### Endpoint
+`/api/v2/time_slots`
+
+### Request parameters
+- none
+### Response
+Format: JSON
+List of common.TimeSlots instances including attributes
+- `name_id` (unique identifier)
+- `name`
+
+
 ## TimeSeries		
 ### Endpoint		
 `/api/v2/timeseries`		
@@ -55,6 +72,7 @@ List of common.Property instances including attributes
    - in EPSG:3857		
    - if not set, spatial filtering is ommitted		
    - example: `bbox=1826997.8501,6306589.8927,1846565.7293,6521189.36`		
+- **time_slots**, (optional) - timeslots name_id from TimeSlots request - filter aggregated observations 
 ### Response		
 Format: JSON		
 Object with attributes:		
