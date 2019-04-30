@@ -1,6 +1,6 @@
 ## What's new
 - **removed parameters**: observations
-- **added parameters**: observation_getter, num_time_slots
+- **added parameters**: observation_getter, num_time_slots, severity_breaks
 - **added results**: property_anomaly_severities
 
 ## get_timeseries
@@ -16,6 +16,7 @@
       - all AbstractObservation instances have same class, observed_property, feature_of_interest, and process
       - number of read observations = `num_time_slots + lag_window_size + future_window_size`
       - both first and last instance of AbstractObservation may have None result
+- **severity_breaks**, list, default=`[80, 95]`, percentile categories which should be calculated for the calculated anomaly scores results in `property_anomaly_severities` output
 
 ### Result
 Dictionary containing
@@ -30,11 +31,18 @@ Dictionary containing
    - None result is represented by None in the list
    - empty list if no observations in input list
    - both first and last items may be None
-- **property_anomaly_severities**, list of numbers within time range 
-   - None result is represented by None in the list
-   - empty list if no observations in input list
-   - both first and last items may be None
-
+- **property_anomaly_severities**, dictionary of percentile thresholds of anomaly values 
+   - dictionary keys describe percentile category
+   - dictionary values describe anomaly value threshold for the respective percentile
+   - empty dictionary if no observations in input list
+   - `{0: 0}` if anomalies cannot be calculated
+   - for example:
+    ```
+    {
+        80: 1.47364,
+        95: 3.93829
+    }
+    ```
 
 ### Input assurance
 ```python
