@@ -1,7 +1,7 @@
 ## What's new
 - **removed parameters**: observations
 - **added parameters**: observation_getter, num_time_slots, severity_breaks
-- **added results**: property_anomaly_severities
+- **added results**: property_value_percentiles, property_anomaly_percentiles
 
 ## get_timeseries
 ### Parameters
@@ -27,15 +27,31 @@ Dictionary containing
    - None result is represented by None in the list
    - empty list if no observations in input list
    - both first and last items may be None
+- **property_value_percentiles**, dictionary of percentile thresholds of observation values 
+   - dictionary keys describe percentile category
+   - dictionary values describe observation value threshold for the respective percentile
+   - empty dictionary if no observations in input list
+   - `{50: value}` if only one valid observation value is given
+   - default percentile breaks: `[3, 10, 90, 97]`
+   - for example:
+    ```
+    {
+        3: -5.5,
+        10: -2.8415,
+        90: 10.117,
+        97: 14.3797
+    }
+    ```
 - **property_anomaly_rates**, list of numbers within time range 
    - None result is represented by None in the list
    - empty list if no observations in input list
    - both first and last items may be None
-- **property_anomaly_severities**, dictionary of percentile thresholds of anomaly values 
+- **property_anomaly_percentiles**, dictionary of percentile thresholds of anomaly values 
    - dictionary keys describe percentile category
    - dictionary values describe anomaly value threshold for the respective percentile
    - empty dictionary if no observations in input list
    - `{0: 0}` if anomalies cannot be calculated
+   - default percentile breaks: `[80, 95]`
    - for example:
     ```
     {
