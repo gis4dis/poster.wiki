@@ -51,7 +51,7 @@ List of common.Property instances including attributes
 `/api/v2/time_slots`
 
 ### Request parameters
-- none
+- **topic**, name_id of topic whose time slots we are interested in
 ### Response
 Format: JSON
 List of common.TimeSlots instances including attributes
