@@ -106,6 +106,10 @@ Object with attributes:
     - `anomaly_rates` (array of numbers covering whole or part of phenomenon time range with constant value  frequency)		
       - some rates might be null, meaning the rate is unknown		
       - has always the same length as property_values		
+    - `property_value_percentiles` (object)
+      - dictionary of percentile thresholds of observation values 
+    - `property_anomaly_percentiles` (object)
+      - dictionary of percentile thresholds of anomaly values 
     - `value_index_shift` (integer)		
       - shift between property_values array of this feature and imaginary array defined by duration of phenomenon time range divided by value frequency		
   - only properties that have at least one value for given feature and phenomenon time range are presented in this object		
