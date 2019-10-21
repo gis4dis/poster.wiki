@@ -2,6 +2,7 @@
 ## What's new
 - time_series renamed to **TIME_SLOTS**
 - TIME_SLOTS is identifiable by name_id
+- aggregated value can be computed either from base values, or from other aggregated values
 - single property in AGGREGATED_OBSERVATIONS can be aggregated by multiple aggregate functions
 
 ## Location
@@ -74,8 +75,25 @@ AGGREGATED_OBSERVATIONS = [
     # dictionary representing set of aggregated observations
     {
 
-        # list of common.TimeSlots.name_id, see TIME_SLOTS
-        'time_slots': ['24_hour_slot', '1_hour_slot'],
+        # list of references to common.TimeSlots and ways of aggregation
+        'time_slots': [
+            # 'id' refers to common.TimeSlots
+            # either 'process' or 'referenceTimeSlots' defined what input values should be used
+            #    for computing the aggregated value
+            # 'process' states process of input values,
+            #    typically it's some non-aggregating process, e.g. measure or value
+            # 'referenceTimeSlots' states time slot of input values
+            #    and it implies to use other aggregated values as input values;
+            #    typically it's shorter time slot then the one referenced by 'id'
+
+            # this means to compute aggregated values for one-hour slots
+            #    from values obtained by 'measure' process
+            {'id': '1_hour_slot', 'process': 'measure'},
+            # whereas this means to compute aggregated values for 24-hours slots
+            #    from aggregated values of one-hour slots
+            {'id': '24_hour_slot', 'referenceTimeSlots': '1_hour_slot'},
+            {'id': '30_days_daily', 'referenceTimeSlots': '24_hour_slot'},
+        ],
 
         # dictionary of observation providers
         # mandatory, at least one provider must be specified
