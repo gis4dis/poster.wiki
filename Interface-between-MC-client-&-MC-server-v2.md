@@ -7,6 +7,8 @@
 - new `vgi_observations` endpoint
 - new `time_slots` endpoint
 - new `time_slots` parameter in `timeseries`
+- New `time_slots` optional parameters added (`phenomenon_date_from_limit` and `phenomenon_date_to_limit`). All observations returned by server must be within range given by phenomenon_date_from_limit, phenomenon_date_to_limit.
+
 
 **:warning: Under construction :warning:**
 
@@ -69,7 +71,9 @@ List of common.TimeSlots instances including attributes
    - if not set, all properties of the topic will be considered		
 - **phenomenon_date_from**, **phenomenon_date_to** of timeseries to load, e.g. '2017-01-27', '2017-01-28'		
    - phenomenon_date_from <= phenomenon_date_to		
-   - represents [tstzrange](https://www.postgresql.org/docs/9.3/static/rangetypes.html) filter **[** phenomenon_date_from 00:00:00+01:00, (phenomenon_date_to+1) 00:00:00+01:00 **)**		
+   - represents [tstzrange](https://www.postgresql.org/docs/9.3/static/rangetypes.html) filter **[** phenomenon_date_from 00:00:00+01:00, (phenomenon_date_to+1) 00:00:00+01:00 **)**	
+- **phenomenon_date_from_limit** (optional)  - timeseries strict lower limit
+- **phenomenon_date_to_limit** (optional) - timeseries upper strict limit - (default value: midnight between phenomenon_date_to and the next day) 
 - **bbox** (optional) to filter loaded features by intersection		
    - in EPSG:3857		
    - if not set, spatial filtering is ommitted		
